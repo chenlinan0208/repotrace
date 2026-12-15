@@ -1,0 +1,18 @@
+{
+  "no module named 'yaml'": {
+  "id": "I1",
+  "summary": "Fictional example: A user fixed a missing PyYAML dependency by installing the project dependencies from requirements.txt.",
+  "url": null
+},
+  "no module named 'requests'": {
+  "id": "I2",
+  "summary": "In psf/requests issue #5308, pip3 reported that requests was already installed, but the script still could not import it. The reporter fixed it by adding the package directory to Python's module search path.",
+  "url": "https://github.com/psf/requests/issues/5308"
+},
+  "read timed out": {
+  "id": "D1",
+  "summary": "Requests defines a read timeout as the maximum wait between bytes from the server. Use timeout=(connect_timeout, read_timeout) to set the two timeouts separately.",
+  "url": "https://requests.readthedocs.io/en/latest/user/advanced/#timeouts",
+  "aliases": ["requests.exceptions.readtimeout"]
+}
+}
