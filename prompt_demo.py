@@ -1,6 +1,7 @@
 import json
 import re
 from urllib.request import Request, urlopen
+from retrieval import find_reference
 
 
 error = input("Paste a Python error: ")
@@ -8,16 +9,7 @@ error = input("Paste a Python error: ")
 with open("issues.json", encoding="utf-8") as file:
     issues = json.load(file)
 
-normalized_error = error.lower()
-issue = next(
-    (
-        record
-        for keyword, record in issues.items()
-        if keyword in normalized_error
-        or any(alias in normalized_error for alias in record.get("aliases", []))
-    ),
-    "No matching issue found.",
-)
+issue = find_reference(error, issues)
 
 source = None
 if isinstance(issue, dict):
@@ -41,6 +33,7 @@ Reference case:
 {issue}
 
 {citation_instruction}
+If the source only proposes a fix, describe it as a proposal and say whether the source confirms that it was released.
 """
 
 print(prompt)
